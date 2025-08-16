@@ -1,0 +1,16 @@
+class Solution {
+    public int maximumPossibleSize(int[] nums) {
+        int n = nums.length;
+        int[] result = new int[n];
+        int size = 0;
+
+        for (int num : nums) {
+            while (size > 0 && result[size - 1] > num) {
+                num = Math.max(result[--size], num);
+            }
+            result[size++] = num;
+        }
+
+        return size;
+    }
+}
